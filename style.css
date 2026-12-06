@@ -226,4 +226,15 @@ footer {
     font-size: 16px;
     margin-bottom: 15px;
 }
+<section id="opening-hours" class="opening-hours">
+    <h2>Our Opening Hours</h2>
+    <p>We are available to provide quality healthcare services.</p>
+
+    <div class="hours-container">
+        <p><strong>Monday - Friday:</strong> 8:00 AM - 5:00 PM</p>
+        <p><strong>Saturday:</strong> 9:00 AM - 1:00 PM</p>
+        <p><strong>Sunday:</strong> Closed</p>
+        <p><strong>Public Holidays:</strong> Closed</p>
+    </div>
+</section>
 
