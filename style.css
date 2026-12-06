@@ -237,4 +237,95 @@ footer {
         <p><strong>Public Holidays:</strong> Closed</p>
     </div>
 </section>
+/* CHAT BOX */
+.chat-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    font-family: Arial, sans-serif;
+}
 
+.chat-button {
+    background: #00796b;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.chat-window {
+    display: none;
+    width: 320px;
+    height: 400px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.chat-header {
+    background: #00796b;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header h3 {
+    margin: 0;
+}
+
+.chat-header button {
+    background: transparent;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.chat-messages {
+    height: 275px;
+    padding: 12px;
+    overflow-y: auto;
+}
+
+.bot-message {
+    background: #e0f2f1;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.user-message {
+    background: #d1e7dd;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: right;
+    margin-left: 35px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 10px;
+    gap: 5px;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.chat-input button {
+    background: #00796b;
+    color: white;
+    border: none;
+    padding: 9px;
+    border-radius: 6px;
+    cursor: pointer;
+}
