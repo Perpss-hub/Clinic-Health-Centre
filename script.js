@@ -76,3 +76,27 @@
 .hero-button:hover {
     background-color: #b8f2e6;
 }
+
+document.getElementById("appointmentForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const service = document.getElementById("service").value;
+    const date = document.getElementById("date").value;
+
+    const confirmationBox = document.getElementById("bookingConfirmation");
+    confirmationBox.textContent = `Thank you, ${name}! Your ${service} appointment on ${date} is confirmed. We will reach you at ${phone}.`;
+    confirmationBox.style.display = "block";
+    confirmationBox.style.marginTop = "15px";
+    confirmationBox.style.padding = "15px 18px";
+    confirmationBox.style.backgroundColor = "#e8f7f7";
+    confirmationBox.style.color = "#055c63";
+    confirmationBox.style.borderLeft = "4px solid #087f8c";
+    confirmationBox.style.borderRadius = "8px";
+    confirmationBox.style.fontWeight = "bold";
+    confirmationBox.style.lineHeight = "1.5";
+    confirmationBox.style.textAlign = "left";
+
+    this.reset();
+});

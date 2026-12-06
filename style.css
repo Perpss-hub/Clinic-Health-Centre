@@ -237,4 +237,18 @@ footer {
         <p><strong>Public Holidays:</strong> Closed</p>
     </div>
 </section>
+.confirmation-box {
+margin-top: 15px;
+padding: 15px 18px;
+background-color: #e8f7f7;
+color: #055c63;
+border-left: 4px solid #087f8c;
+border-radius: 8px;
+font-weight: bold;
+line-height: 1.5;
+text-align: left;
+}
 
+.hidden{
+    display: none;
+}
