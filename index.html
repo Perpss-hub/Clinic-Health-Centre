@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,374 +7,184 @@
     <title>Afyacare Clinic Health Centre</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
     <!-- HEADER -->
     <header>
         <h1>Afyacare Clinic Health Centre</h1>
         <p>Your Health, Our Priority</p>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About Us</a>
+            <a href="#appointment">Appointments</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
-    <!-- NAVIGATION -->
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About Us</a>
-        <a href="#opening-hours">Opening Hours</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-    <!-- OPENING HOURS -->
-    <section id="opening-hours" class="opening-hours">
-        <h2>Our Opening Hours</h2>
-
-        <p>We are available to provide quality healthcare services.</p>
-
-        <div class="hours-container">
-            <p><strong>Monday - Friday:</strong> 8:00 AM - 5:00 PM</p>
-            <p><strong>Saturday:</strong> 9:00 AM - 1:00 PM</p>
-            <p><strong>Sunday:</strong> Closed</p>
-            <p><strong>Public Holidays:</strong> Closed</p>
+    <!-- HOME -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Welcome to Afyacare Clinic</h2>
+            <p>Providing quality, reliable and compassionate healthcare for you and your family.</p>
+            <a href="#appointment" class="hero-button">Book an Appointment</a>
         </div>
     </section>
 
-    <main>
+    <!-- OPENING HOURS -->
+    <section class="opening-hours">
+        <h2>Our Opening Hours</h2>
+        <p>Monday - Friday: 8:00 AM - 5:00 PM</p>
+        <p>Saturday: 9:00 AM - 1:00 PM</p>
+        <p>Sunday: Closed</p>
+    </section>
 
-        <!-- HOME SECTION -->
-        <section id="home" class="hero">
+    <!-- SERVICES -->
+    <section id="services">
+        <h2>Our Healthcare Services</h2>
 
-            <div class="hero-content">
+        <div class="service-container">
+            <div class="service-card">
+                <h3>General Consultation</h3>
+                <p>Professional medical consultations and health advice.</p>
+            </div>
 
-                <h2>Your Health, Our Priority</h2>
+            <div class="service-card">
+                <h3>Laboratory Services</h3>
+                <p>Reliable laboratory testing and medical investigations.</p>
+            </div>
 
-                <p>
-                    Welcome to Afyacare Clinic Health Centre.
-                    We provide quality, reliable and compassionate
-                    healthcare services for you and your family.
+            <div class="service-card">
+                <h3>Maternal Healthcare</h3>
+                <p>Care and support for mothers throughout pregnancy.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Child Healthcare</h3>
+                <p>Healthcare services focused on children's wellbeing.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Family Planning</h3>
+                <p>Guidance and family planning services.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Immunization</h3>
+                <p>Vaccination services for children and adults.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Pharmacy Services</h3>
+                <p>Access to prescribed medicines and medication guidance.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Health Screening</h3>
+                <p>Routine health checks and preventive screening.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Ambulance Services</h3>
+                <p>Emergency patient transportation support.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Emergency Services</h3>
+                <p>Medical attention for urgent healthcare needs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2>About Afyacare Clinic</h2>
+        <p>
+            Afyacare Clinic Health Centre is committed to providing
+            quality healthcare services in a welcoming and caring
+            environment. Our goal is to promote healthy living and
+            improve the wellbeing of our community.
+        </p>
+    </section>
+
+    <!-- APPOINTMENT FORM -->
+    <section id="appointment">
+        <h2>Book an Appointment</h2>
+        <p>Fill in the form below to request an appointment.</p>
+
+        <form id="appointmentForm">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" required>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" required>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" required>
+
+            <label for="service">Select a Service:</label>
+            <select id="service" required>
+                <option value="">Choose a service</option>
+                <option>General Consultation</option>
+                <option>Laboratory Services</option>
+                <option>Maternal Healthcare</option>
+                <option>Child Healthcare</option>
+                <option>Family Planning</option>
+                <option>Immunization</option>
+                <option>Pharmacy Services</option>
+                <option>Health Screening</option>
+                <option>Ambulance Services</option>
+                <option>Emergency Services</option>
+            </select>
+
+            <label for="date">Preferred Appointment Date:</label>
+            <input type="date" id="date" required>
+
+            <button type="submit">Submit Appointment</button>
+        </form>
+
+        <div id="bookingConfirmation" style="display:none;"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>For enquiries and further information, please contact Afyacare Clinic Health Centre.</p>
+        <p>We are here to help you with your healthcare needs.</p>
+    </section>
+
+    <!-- CHATBOT -->
+    <div class="chat-widget">
+        <button type="button" class="chat-button" id="chatButton">
+            💬 Chat with us
+        </button>
+
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h3>Clinic Assistant</h3>
+                <button type="button" id="closeChat">✖</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <p class="bot-message">
+                    Hello! Welcome to Afyacare Clinic. How can we help you today?
                 </p>
-
-                <a href="#appointment" class="hero-button">
-                    Book an Appointment
-                </a>
-
-                <a href="#contact" class="hero-button">
-                    Ambulance & Emergency Assistance
-                </a>
-
             </div>
 
-        </section>
-
-        <!-- MEDICAL SERVICES -->
-        <section id="services" class="services">
-
-            <h2>Our Medical Services</h2>
-
-            <p class="services-intro">
-                We offer quality, affordable and reliable
-                healthcare services to keep you and your
-                family healthy.
-            </p>
-
-            <div class="service-container">
-
-                <!-- 1. GENERAL CONSULTATION -->
-                <div class="service-card">
-                    <img src="consultation.jpg" alt="General Consultation">
-
-                    <h3>General Consultation</h3>
-
-                    <p>
-                        Professional medical advice, diagnosis
-                        and treatment for various health conditions.
-                    </p>
-                </div>
-
-                <!-- 2. LABORATORY SERVICES -->
-                <div class="service-card">
-                    <img src="laboratory.jpg" alt="Laboratory Services">
-
-                    <h3>Laboratory Services</h3>
-
-                    <p>
-                        Reliable laboratory testing and medical
-                        investigations to support accurate diagnosis.
-                    </p>
-                </div>
-
-                <!-- 3. MATERNAL HEALTHCARE -->
-                <div class="service-card">
-                    <img src="maternal.jpg" alt="Maternal Healthcare">
-
-                    <h3>Maternal Healthcare</h3>
-
-                    <p>
-                        Caring support for mothers and expectant
-                        women throughout pregnancy and motherhood.
-                    </p>
-                </div>
-
-                <!-- 4. CHILD HEALTHCARE -->
-                <div class="service-card">
-                    <img src="child-health.jpg" alt="Child Healthcare">
-
-                    <h3>Child Healthcare</h3>
-
-                    <p>
-                        Quality healthcare, growth monitoring
-                        and treatment for children.
-                    </p>
-                </div>
-
-                <!-- 5. FAMILY PLANNING -->
-                <div class="service-card">
-                    <img src="family-planning.jpg" alt="Family Planning">
-
-                    <h3>Family Planning</h3>
-
-                    <p>
-                        Professional guidance, counselling
-                        and family planning services.
-                    </p>
-                </div>
-
-                <!-- 6. IMMUNIZATION -->
-                <div class="service-card">
-                    <img src="immunization.jpg" alt="Immunization and Vaccination">
-
-                    <h3>Immunization and Vaccination</h3>
-
-                    <p>
-                        Vaccination services to help protect
-                        children and adults against diseases.
-                    </p>
-                </div>
-
-                <!-- 7. PHARMACY -->
-                <div class="service-card">
-                    <img src="pharmacy.jpg" alt="Pharmacy Services">
-
-                    <h3>Pharmacy Services</h3>
-
-                    <p>
-                        Access to prescribed medicines and
-                        professional medication guidance.
-                    </p>
-                </div>
-
-                <!-- 8. HEALTH SCREENING -->
-                <div class="service-card">
-                    <img src="screening.jpg" alt="Health Screening">
-
-                    <h3>Health Screening</h3>
-
-                    <p>
-                        Blood pressure, blood sugar and general
-                        health screening services.
-                    </p>
-                </div>
-
-                <!-- 9. AMBULANCE SERVICES -->
-                <div class="service-card">
-                    <img src="ambulance.jpg" alt="Ambulance Services">
-
-                    <h3>Ambulance Services</h3>
-
-                    <p>
-                        Ambulance transportation for patients
-                        requiring urgent medical attention
-                        and hospital transfers.
-                    </p>
-                </div>
-
-                <!-- 10. EMERGENCY SERVICES -->
-                <div class="service-card">
-                    <img src="emergency.jpg" alt="Emergency Services">
-
-                    <h3>Emergency Services</h3>
-
-                    <p>
-                        Prompt medical assessment and emergency
-                        care for patients requiring immediate
-                        medical attention.
-                    </p>
-                </div>
-
+            <div class="chat-input">
+                <input type="text" id="userMessage" placeholder="Type your message...">
+                <button type="button" id="sendMessage">Send</button>
             </div>
-
-        </section>
-
-        <!-- ABOUT US -->
-        <section id="about" class="about">
-
-            <h2>About Afyacare Clinic Health Centre</h2>
-
-            <p>
-                Afyacare Clinic Health Centre is committed to
-                providing quality, affordable and reliable
-                healthcare services to individuals and families.
-            </p>
-
-            <p>
-                Our mission is to promote healthy living through
-                professional medical care, compassion and
-                dedication to our community.
-            </p>
-
-            <p>
-                We strive to make healthcare accessible and
-                provide a welcoming environment where every
-                patient receives care and attention.
-            </p>
-
-        </section>
-
-        <!-- CONTACT -->
-        <section id="contact" class="contact">
-
-            <h2>Contact Us</h2>
-
-            <p>
-                Get in touch with Afyacare Clinic Health Centre
-                for inquiries and appointments.
-            </p>
-
-            <p>
-                <strong>Email:</strong>
-                info@afy acareclinichealthcentre.com
-            </p>
-
-            <p>
-                <strong>Phone:</strong>
-                Add your clinic phone number here.
-            </p>
-
-            <p>
-                <strong>Location:</strong>
-                Add your clinic location here.
-            </p>
-
-        </section>
-
-        <!-- APPOINTMENT BOOKING -->
-        <section id="appointment" class="appointment">
-
-            <h2>Book an Appointment</h2>
-
-            <p>
-                Fill in the form below to request an appointment
-                at Afyacare Clinic Health Centre.
-            </p>
-
-            <form id="appointmentForm">
-
-                <label for="name">Full Name:</label>
-
-                <input
-                    type="text"
-                    id="name"
-                    placeholder="Enter your full name"
-                    required
-                >
-
-                <label for="email">Email Address:</label>
-
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email"
-                    required
-                >
-
-                <label for="phone">Phone Number:</label>
-
-                <input
-                    type="tel"
-                    id="phone"
-                    placeholder="Enter your phone number"
-                    required
-                >
-
-                <label for="service">Select Service:</label>
-
-                <select id="service" required>
-
-                    <option value="">Choose a service</option>
-
-                    <option>General Consultation</option>
-                    <option>Laboratory Services</option>
-                    <option>Maternal Healthcare</option>
-                    <option>Child Healthcare</option>
-                    <option>Family Planning</option>
-                    <option>Immunization and Vaccination</option>
-                    <option>Pharmacy Services</option>
-                    <option>Health Screening</option>
-                    <option>Ambulance Services</option>
-                    <option>Emergency Services</option>
-
-                </select>
-
-                <label for="date">Appointment Date:</label>
-
-                <input
-                    type="date"
-                    id="date"
-                    required
-                >
-
-                <button type="submit">
-                    Submit Appointment
-                </button>
-
-            </form>
-
-        </section>
-
-    </main>
+        </div>
+    </div>
 
     <!-- FOOTER -->
     <footer>
-
-        <p>
-            &copy; 2026 Afyacare Clinic Health Centre.
-            All Rights Reserved.
-        </p>
-
+        <p>&copy; 2026 Afyacare Clinic Health Centre. All Rights Reserved.</p>
         <p>Your Health, Our Priority.</p>
-
     </footer>
 
-   
-  <!-- CHAT BOX -->
-<div class="chat-widget">
-
-    <button class="chat-button" onclick="toggleChat()">
-        💬 Chat with us
-    </button>
-
-    <div class="chat-window" id="chatWindow">
-
-        <div class="chat-header">
-            <h3>Clinic Assistant</h3>
-            <button onclick="toggleChat()">✖</button>
-        </div>
-
-        <div class="chat-messages" id="chatMessages">
-            <p class="bot-message">
-                Hello! Welcome to Clinic Health Centre.
-                How can we help you today?
-            </p>
-        </div>
-
-        <div class="chat-input">
-            <input type="text" id="userMessage"
-                   placeholder="Type your message...">
-            <button onclick="sendMessage()">Send</button>
-        </div>
-
-    </div>
-</div> 
- <script src="script.js"></script> 
+    <script src="script.js"></script>
 </body>
 </html>
