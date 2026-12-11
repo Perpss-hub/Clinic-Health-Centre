@@ -1,0 +1,54 @@
+{
+  "services": [
+    {
+      "name": "General Consultation",
+      "image": "consultation.jpg",
+      "description": "Professional medical consultation, diagnosis and treatment."
+    },
+    {
+      "name": "Laboratory Services",
+      "image": "labaratory.jpg",
+      "description": "Reliable laboratory tests and medical investigations."
+    },
+    {
+      "name": "Maternal Healthcare",
+      "image": "maternal.jpg",
+      "description": "Quality healthcare for mothers throughout pregnancy and after delivery."
+    },
+    {
+      "name": "Child Healthcare",
+      "image": "child-health.jpg",
+      "description": "Healthcare services for infants and children."
+    },
+    {
+      "name": "Family Planning",
+      "image": "family-planning.jpg",
+      "description": "Family planning guidance and reproductive health services."
+    },
+    {
+      "name": "Immunization",
+      "image":"immunization.jpg",
+      "description": "Vaccination services to help protect children and adults."
+    },
+    {
+      "name": "Pharmacy Services",
+      "image":"pharmacy.jpg",
+      "description": "Access to prescribed medicines and medication guidance."
+    },
+    {
+      "name": "Health Screening",
+      "image":"screening.jpg",
+      "description": "Routine health checks and early detection of health conditions."
+    },
+    {
+      "name": "Ambulance Services",
+      "image":"ambulance.jpg",
+      "description": "Ambulance assistance and patient transportation."
+    },
+    {
+      "name": "Emergency Services",
+      "image":"emergency.jpg",
+      "description": "Urgent medical assessment and emergency care."
+    }
+  ]
+}

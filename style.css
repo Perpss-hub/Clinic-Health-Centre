@@ -1,4 +1,7 @@
-/* General styling */
+/* ==============================
+   GENERAL STYLING
+================================ */
+
 * {
     margin: 0;
     padding: 0;
@@ -11,7 +14,10 @@ body {
     color: #333;
 }
 
-/* Header */
+/* ==============================
+   HEADER
+================================ */
+
 header {
     background-color: #087f8c;
     color: white;
@@ -23,7 +29,10 @@ header h1 {
     margin-bottom: 10px;
 }
 
-/* Navigation */
+/* ==============================
+   NAVIGATION
+================================ */
+
 nav {
     background-color: #055c63;
     padding: 15px;
@@ -41,14 +50,17 @@ nav a:hover {
     color: #b8f2e6;
 }
 
-/* Main sections */
+/* ==============================
+   MAIN SECTIONS
+================================ */
+
 section {
     background-color: white;
     margin: 25px auto;
     padding: 30px;
     width: 85%;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 section h2 {
@@ -61,7 +73,10 @@ section p {
     line-height: 1.6;
 }
 
-/* Button */
+/* ==============================
+   BUTTONS
+================================ */
+
 button {
     background-color: #087f8c;
     color: white;
@@ -76,7 +91,10 @@ button:hover {
     background-color: #055c63;
 }
 
-/* Footer */
+/* ==============================
+   FOOTER
+================================ */
+
 footer {
     background-color: #055c63;
     color: white;
@@ -84,7 +102,10 @@ footer {
     padding: 20px;
     margin-top: 30px;
 }
-/* Appointment Form */
+
+/* ==============================
+   APPOINTMENT FORM
+================================ */
 
 #appointment {
     max-width: 600px;
@@ -120,7 +141,10 @@ footer {
     padding: 14px;
     font-size: 16px;
 }
-/* Medical Services */
+
+/* ==============================
+   MEDICAL SERVICES
+================================ */
 
 .services {
     text-align: center;
@@ -147,7 +171,7 @@ footer {
     padding: 25px;
     width: 250px;
     border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s;
 }
 
@@ -163,7 +187,8 @@ footer {
 .service-card p {
     line-height: 1.6;
 }
-/* Service Card Images */
+
+/* SERVICE CARD IMAGES */
 
 .service-card img {
     width: 100%;
@@ -172,7 +197,117 @@ footer {
     border-radius: 8px;
     margin-bottom: 15px;
 }
-/* Mobile Responsive Design */
+
+/* ==============================
+   ABOUT US
+================================ */
+
+.about {
+    text-align: center;
+    max-width: 900px;
+    line-height: 1.8;
+}
+
+.about h2 {
+    color: #087f8c;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+/* ==============================
+   OPENING HOURS
+================================ */
+
+.opening-hours {
+    text-align: center;
+    max-width: 700px;
+}
+
+.hours-container {
+    background-color: #e8f7f7;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.hours-container p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   APPOINTMENT CONFIRMATION
+================================ */
+
+.confirmation-box {
+    margin-top: 15px;
+    padding: 15px 18px;
+    background-color: #e8f7f7;
+    color: #055c63;
+    border-left: 4px solid #087f8c;
+    border-radius: 8px;
+    font-weight: bold;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ==============================
+   HOMEPAGE WELCOME BANNER
+================================ */
+
+.hero {
+    background: linear-gradient(135deg, #087f8c, #055c63);
+    color: white;
+    padding: 80px 30px;
+    text-align: center;
+    border-radius: 0;
+    width: 100%;
+    margin: 0;
+}
+
+.hero-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.hero h2 {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: white;
+    color: #055c63;
+    padding: 14px 25px;
+    margin-top: 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-button:hover {
+    background-color: #b8f2e6;
+}
+
+/* ==============================
+   MOBILE RESPONSIVE DESIGN
+================================ */
 
 @media (max-width: 768px) {
 
@@ -207,48 +342,8 @@ footer {
         width: 100%;
         max-width: 350px;
     }
-}
-/* About Us Section */
 
-.about {
-    text-align: center;
-    max-width: 900px;
-    line-height: 1.8;
-}
-
-.about h2 {
-    color: #087f8c;
-    font-size: 30px;
-    margin-bottom: 20px;
-}
-
-.about p {
-    font-size: 16px;
-    margin-bottom: 15px;
-}
-<section id="opening-hours" class="opening-hours">
-    <h2>Our Opening Hours</h2>
-    <p>We are available to provide quality healthcare services.</p>
-
-    <div class="hours-container">
-        <p><strong>Monday - Friday:</strong> 8:00 AM - 5:00 PM</p>
-        <p><strong>Saturday:</strong> 9:00 AM - 1:00 PM</p>
-        <p><strong>Sunday:</strong> Closed</p>
-        <p><strong>Public Holidays:</strong> Closed</p>
-    </div>
-</section>
-.confirmation-box {
-margin-top: 15px;
-padding: 15px 18px;
-background-color: #e8f7f7;
-color: #055c63;
-border-left: 4px solid #087f8c;
-border-radius: 8px;
-font-weight: bold;
-line-height: 1.5;
-text-align: left;
-}
-
-.hidden{
-    display: none;
+    #appointment {
+        width: 95%;
+    }
 }

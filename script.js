@@ -1,102 +1,120 @@
-/* Appointment Form */
+// WAIT FOR THE PAGE TO LOAD
+document.addEventListener("DOMContentLoaded", function () {
 
-#appointment {
-    max-width: 600px;
-    margin: 30px auto;
-}
+    // APPOINTMENT FORM
+    const appointmentForm = document.getElementById("appointmentForm");
 
-#appointment form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
+    if (appointmentForm) {
+        appointmentForm.addEventListener("submit", function (event) {
+            event.preventDefault();
 
-#appointment label {
-    font-weight: bold;
-    color: #055c63;
-}
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const service = document.getElementById("service").value;
+            const date = document.getElementById("date").value;
 
-#appointment input,
-#appointment select {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 15px;
-    width: 100%;
-}
+            const confirmationBox =
+                document.getElementById("bookingConfirmation");
 
-#appointment input:focus,
-#appointment select:focus {
-    outline: 2px solid #087f8c;
-}
+            confirmationBox.textContent =
+                `Thank you, ${name}! Your appointment request for ${service} on ${date} has been received. We will contact you at ${phone}.`;
 
-#appointment button {
-    padding: 14px;
-    font-size: 16px;
-}
-/* Homepage Welcome Banner */
+            confirmationBox.style.display = "block";
+            confirmationBox.style.marginTop = "15px";
+            confirmationBox.style.padding = "15px";
+            confirmationBox.style.backgroundColor = "#e8f7f7";
+            confirmationBox.style.color = "#055c63";
+            confirmationBox.style.borderLeft = "4px solid #087f8c";
+            confirmationBox.style.borderRadius = "8px";
 
-.hero {
-    background: linear-gradient(135deg, #087f8c, #055c63);
-    color: white;
-    padding: 80px 30px;
-    text-align: center;
-    border-radius: 0;
-    width: 100%;
-    margin: 0;
-}
+            appointmentForm.reset();
+        });
+    }
 
-.hero-content {
-    max-width: 750px;
-    margin: auto;
-}
+    // CHATBOT ELEMENTS
+    const chatButton = document.getElementById("chatButton");
+    const closeChat = document.getElementById("closeChat");
+    const chatWindow = document.getElementById("chatWindow");
+    const sendButton = document.getElementById("sendMessage");
+    const userInput = document.getElementById("userMessage");
+    const chatMessages = document.getElementById("chatMessages");
 
-.hero h2 {
-    color: white;
-    font-size: 36px;
-    margin-bottom: 20px;
-}
+    // OPEN CHAT
+    if (chatButton) {
+        chatButton.addEventListener("click", function () {
+            chatWindow.style.display = "block";
+        });
+    }
 
-.hero p {
-    font-size: 18px;
-    line-height: 1.8;
-}
+    // CLOSE CHAT
+    if (closeChat) {
+        closeChat.addEventListener("click", function () {
+            chatWindow.style.display = "none";
+        });
+    }
 
-.hero-button {
-    display: inline-block;
-    background-color: white;
-    color: #055c63;
-    padding: 14px 25px;
-    margin-top: 20px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-}
+    // SEND CHAT MESSAGE
+    function sendChatMessage() {
+        const userText = userInput.value.trim();
 
-.hero-button:hover {
-    background-color: #b8f2e6;
-}
+        if (userText === "") {
+            return;
+        }
 
-document.getElementById("appointmentForm").addEventListener("submit", function (event) {
-    event.preventDefault();
+        const userMessage = document.createElement("p");
+        userMessage.className = "user-message";
+        userMessage.textContent = userText;
 
-    const name = document.getElementById("name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const service = document.getElementById("service").value;
-    const date = document.getElementById("date").value;
+        chatMessages.appendChild(userMessage);
 
-    const confirmationBox = document.getElementById("bookingConfirmation");
-    confirmationBox.textContent = `Thank you, ${name}! Your ${service} appointment on ${date} is confirmed. We will reach you at ${phone}.`;
-    confirmationBox.style.display = "block";
-    confirmationBox.style.marginTop = "15px";
-    confirmationBox.style.padding = "15px 18px";
-    confirmationBox.style.backgroundColor = "#e8f7f7";
-    confirmationBox.style.color = "#055c63";
-    confirmationBox.style.borderLeft = "4px solid #087f8c";
-    confirmationBox.style.borderRadius = "8px";
-    confirmationBox.style.fontWeight = "bold";
-    confirmationBox.style.lineHeight = "1.5";
-    confirmationBox.style.textAlign = "left";
+        const message = userText.toLowerCase();
+        let reply = "Sorry, I don't understand. Please contact our clinic for more information.";
 
-    this.reset();
+        if (message.includes("hello") || message.includes("hi")) {
+            reply = "Hello! Welcome to Afyacare Clinic. How can we help you?";
+        } else if (message.includes("service")) {
+            reply = "We offer consultation, laboratory, maternal, child healthcare, family planning, immunization and other services.";
+        } else if (message.includes("hour") || message.includes("open")) {
+            reply = "We are open Monday to Friday, 8 AM to 5 PM, and Saturday, 9 AM to 1 PM.";
+        } else if (message.includes("appointment") || message.includes("book")) {
+            reply = "You can request an appointment using the booking form on our website.";
+        } else if (message.includes("location") || message.includes("where")) {
+            reply = "Please contact the clinic for directions and location details.";
+        } else if (message.includes("thank")) {
+            reply = "You're welcome! We are happy to help.";
+        } else if (message.includes("emergency")) {
+            reply = "For a medical emergency, seek immediate assistance from an appropriate emergency healthcare provider.";
+        }
+
+        const botMessage = document.createElement("p");
+        botMessage.className = "bot-message";
+        botMessage.textContent = reply;
+
+        chatMessages.appendChild(botMessage);
+
+        userInput.value = "";
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    if (sendButton) {
+        sendButton.addEventListener("click", sendChatMessage);
+    }
+
+    // SEND MESSAGE USING ENTER
+    if (userInput) {
+        userInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                sendChatMessage();
+            }
+        });
+    }
+
+    // CLOSE CHAT USING ESCAPE
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && chatWindow) {
+            chatWindow.style.display = "none";
+        }
+    });
+
+    console.log("Afyacare Clinic website JavaScript is working!");
 });

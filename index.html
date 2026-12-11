@@ -8,170 +8,188 @@
 </head>
 <body>
 
+    <!-- HEADER -->
     <header>
         <h1>Afyacare Clinic Health Centre</h1>
         <p>Your Health, Our Priority</p>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About Us</a>
+            <a href="#appointment">Appointments</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About Us</a>
-        <a href="#contact">Contact</a>
-    </nav>
-<section id="opening-hours" class="opening-hours">
-    <h2>Our Opening Hours</h2>
-    <p>We are available to provide quality healthcare services.</p>
+    <!-- HOME -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Welcome to Afyacare Clinic</h2>
+            <p>Providing quality, reliable and compassionate healthcare for you and your family.</p>
+            <a href="#appointment" class="hero-button">Book an Appointment</a>
+        </div>
+    </section>
 
-    <div class="hours-container">
-        <p><strong>Monday - Friday:</strong> 8:00 AM - 5:00 PM</p>
-        <p><strong>Saturday:</strong> 9:00 AM - 1:00 PM</p>
-        <p><strong>Sunday:</strong> Closed</p>
-        <p><strong>Public Holidays:</strong> Closed</p>
-    </div>
-</section>
-    <main>
-        <section id="home" class="hero">
-    <div class="hero-content">
+    <!-- OPENING HOURS -->
+    <section class="opening-hours">
+        <h2>Our Opening Hours</h2>
+        <p>Monday - Friday: 8:00 AM - 5:00 PM</p>
+        <p>Saturday: 9:00 AM - 1:00 PM</p>
+        <p>Sunday: Closed</p>
+    </section>
 
-        <h2>Your Health, Our Priority</h2>
+    <!-- SERVICES -->
+    <section id="services">
+        <h2>Our Healthcare Services</h2>
 
+        <div class="service-container">
+            <div class="service-card">
+                <h3>General Consultation</h3>
+                <p>Professional medical consultations and health advice.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Laboratory Services</h3>
+                <p>Reliable laboratory testing and medical investigations.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Maternal Healthcare</h3>
+                <p>Care and support for mothers throughout pregnancy.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Child Healthcare</h3>
+                <p>Healthcare services focused on children's wellbeing.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Family Planning</h3>
+                <p>Guidance and family planning services.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Immunization</h3>
+                <p>Vaccination services for children and adults.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Pharmacy Services</h3>
+                <p>Access to prescribed medicines and medication guidance.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Health Screening</h3>
+                <p>Routine health checks and preventive screening.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Ambulance Services</h3>
+                <p>Emergency patient transportation support.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Emergency Services</h3>
+                <p>Medical attention for urgent healthcare needs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2>About Afyacare Clinic</h2>
         <p>
-            Welcome to Afyacare  Clinic Health Centre.
-            We provide quality, reliable and
-            compassionate healthcare services
-            for you and your family.
+            Afyacare Clinic Health Centre is committed to providing
+            quality healthcare services in a welcoming and caring
+            environment. Our goal is to promote healthy living and
+            improve the wellbeing of our community.
         </p>
+    </section>
 
-        <a href="#appointment" class="hero-button">
-            Book an Appointment
-        </a>
-
-    </div>
-</section>
-
-        <section id="services" class="services">
-    <h2>Our Medical Services</h2>
-
-    <p class="services-intro">
-        We offer quality healthcare services
-        to keep you and your family healthy.
-    </p>
-
-    <div class="service-container">
-
-        <div class="service-card">
-            <img src="consultation.jpg" alt="General Consultation">
-            <h3>General Consultation</h3>
-            <p>
-                Professional medical advice,
-                diagnosis and treatment.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <img src="laboratory.jpg" alt="Laboratory Services">
-            <h3>Laboratory Services</h3>
-            <p>
-                Reliable laboratory testing
-                and medical investigations.
-            </p>
-        </div>
-
-        <div class="service-card">
-            <img src="maternal.jpg" alt="Maternal Healthcare">
-            <h3>Maternal Healthcare</h3>
-            <p>
-                Caring support for mothers
-                and expectant women.
-            </p>
-        </div>
-
-    </div>
-</section>
-
-        <section id="about" class="about">
-    <h2>About Our Clinic</h2>
-
-    <p>
-        Clinic Health Centre is committed to providing
-        quality, affordable and reliable healthcare
-        services to individuals and families.
-    </p>
-
-    <p>
-        Our mission is to promote healthy living through
-        professional medical care, compassion and
-        dedication to our community.
-    </p>
-</section>
-
-        <section id="contact">
-            <h2>Contact Us</h2>
-            <p>Email: info@Afyacare clinichealthcentre.com</p>
-        </section>
-    </main>
+    <!-- APPOINTMENT FORM -->
     <section id="appointment">
-    <h2>Book an Appointment</h2>
+        <h2>Book an Appointment</h2>
+        <p>Fill in the form below to request an appointment.</p>
 
-    <form id="appointmentForm">
+        <form id="appointmentForm">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" required>
 
-        <label>Full Name:</label>
-        <input type="text" id="name" placeholder="Enter your full name" required>
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" required>
 
-        <label>Email Address:</label>
-        <input type="email" id="email" placeholder="Enter your email" required>
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" required>
 
-        <label>Phone Number:</label>
-        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+            <label for="service">Select a Service:</label>
+            <select id="service" required>
+                <option value="">Choose a service</option>
+                <option>General Consultation</option>
+                <option>Laboratory Services</option>
+                <option>Maternal Healthcare</option>
+                <option>Child Healthcare</option>
+                <option>Family Planning</option>
+                <option>Immunization</option>
+                <option>Pharmacy Services</option>
+                <option>Health Screening</option>
+                <option>Ambulance Services</option>
+                <option>Emergency Services</option>
+            </select>
 
-        <label>Select Service:</label>
-        <select id="service" required>
-            <option value="">Choose a service</option>
-            <option>General Consultation</option>
-            <option>Laboratory Services</option>
-            <option>Maternal Healthcare</option>
-        </select>
+            <label for="date">Preferred Appointment Date:</label>
+            <input type="date" id="date" required>
 
-        <label>Appointment Date:</label>
-        <input type="date" id="date" required>
+            <button type="submit">Submit Appointment</button>
+        </form>
 
-        <button type="submit">Submit Appointment</button>
+        <div id="bookingConfirmation" style="display:none;"></div>
+    </section>
 
-        <div id="bookingConfirmation" class="confirmation-box hidden"></div>
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>For enquiries and further information, please contact Afyacare Clinic Health Centre.</p>
+        <p>We are here to help you with your healthcare needs.</p>
 
-    </form>
-</section>
+        <div class="contact-details">
+            <p>📧 afyacareclinic@gmail.com</p>
+            <p>📞+254 798 158 076</p>
+            <p>📍Nyeri, Kenya</p>
+            </div>
+    </section>
 
+    <!-- CHATBOT -->
+    <div class="chat-widget">
+        <button type="button" class="chat-button" id="chatButton">
+            💬 Chat with us
+        </button>
+
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h3>Clinic Assistant</h3>
+                <button type="button" id="closeChat">✖</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <p class="bot-message">
+                    Hello! Welcome to Afyacare Clinic. How can we help you today?
+                </p>
+            </div>
+
+            <div class="chat-input">
+                <input type="text" id="userMessage" placeholder="Type your message...">
+                <button type="button" id="sendMessage">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
     <footer>
-        <p>&copy; 2026 Afyacare Clinic Health Centre</p>
+        <p>&copy; 2026 Afyacare Clinic Health Centre. All Rights Reserved.</p>
+        <p>Your Health, Our Priority.</p>
     </footer>
 
     <script src="script.js"></script>
-    <script>
-    document.getElementById("appointmentForm").addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const name = document.getElementById("name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const service = document.getElementById("service").value;
-    const date = document.getElementById("date").value;
-
-    const confirmationBox = document.getElementById("bookingConfirmation");
-    confirmationBox.textContent = `Thank you, ${name}! Your ${service} appointment on ${date} is confirmed. We will reach you at ${phone}.`;
-    confirmationBox.style.display = "block";
-    confirmationBox.style.marginTop = "15px";
-    confirmationBox.style.padding = "15px 18px";
-    confirmationBox.style.backgroundColor = "#e8f7f7";
-    confirmationBox.style.color = "#055c63";
-    confirmationBox.style.borderLeft = "4px solid #087f8c";
-    confirmationBox.style.borderRadius = "8px";
-    confirmationBox.style.fontWeight = "bold";
-    confirmationBox.style.lineHeight = "1.5";
-    confirmationBox.style.textAlign = "left";
-
-    this.reset();
-});
-</script>
 </body>
 </html>
