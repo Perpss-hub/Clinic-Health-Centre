@@ -1,7 +1,30 @@
-// WAIT FOR THE PAGE TO LOAD
 document.addEventListener("DOMContentLoaded", function () {
 
-    // DOCTOR AVAILABILITY SCHEDULE (0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat)
+    // 1. SHOW / HIDE EXTRA PAYMENT DETAILS (M-PESA & SHA)
+    const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+    const mpesaDetails = document.getElementById("mpesaDetails");
+    const shaDetails = document.getElementById("shaDetails");
+    const mpesaPhoneInput = document.getElementById("mpesaPhone");
+    const insuranceInput = document.getElementById("insuranceNumber");
+
+    paymentRadios.forEach(function (radio) {
+        radio.addEventListener("change", function () {
+            if (mpesaDetails) {
+                mpesaDetails.hidden = this.value !== "M-Pesa";
+            }
+            if (shaDetails) {
+                shaDetails.hidden = this.value !== "SHA";
+            }
+            if (this.value !== "M-Pesa" && mpesaPhoneInput) {
+                mpesaPhoneInput.value = "";
+            }
+            if (this.value !== "SHA" && insuranceInput) {
+                insuranceInput.value = "";
+            }
+        });
+    });
+
+    // 2. DOCTOR AVAILABILITY SCHEDULE & AUTO-MATCH
     const doctorSchedules = {
         "Dr. Samuel Mwangi": {
             service: "General Consultation",
@@ -50,7 +73,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     };
 
-    // AUTO-SELECT MATCHING DOCTOR WHEN SERVICE CHANGES
     const serviceSelect = document.getElementById("service");
     const doctorSelect = document.getElementById("doctor");
 
@@ -70,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // APPOINTMENT FORM (VALIDATE PHONE, EMAIL & DOCTOR DATE AVAILABILITY)
+    // 3. APPOINTMENT FORM SUBMISSION
     const appointmentForm = document.getElementById("appointmentForm");
 
     if (appointmentForm) {
@@ -83,6 +105,10 @@ document.addEventListener("DOMContentLoaded", function () {
             const service = serviceSelect.value;
             const doctor = doctorSelect.value;
             const date = document.getElementById("date").value;
+            const selectedPayment = document.querySelector('input[name="paymentMethod"]:checked');
+            const paymentMethod = selectedPayment ? selectedPayment.value : "";
+            const mpesaPhone = mpesaPhoneInput ? mpesaPhoneInput.value.trim().replace(/\s+/g, "") : "";
+            const insuranceNumber = insuranceInput ? insuranceInput.value.trim() : "";
             const confirmationBox = document.getElementById("bookingConfirmation");
 
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -103,8 +129,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 errorMessage = "Please select a doctor or specialist.";
             } else if (!date || date < today) {
                 errorMessage = "Please choose today or a future appointment date.";
+            } else if (!paymentMethod) {
+                errorMessage = "Please select a payment method (M-Pesa, SHA, Cash, or Bank Card).";
+            } else if (paymentMethod === "M-Pesa" && !phonePattern.test(mpesaPhone)) {
+                errorMessage = "Please enter a valid M-Pesa phone number (e.g. 07XXXXXXXX).";
+            } else if (paymentMethod === "SHA" && insuranceNumber.length < 4) {
+                errorMessage = "Please enter your SHA / Insurance membership number.";
             } else {
-                // Check if the chosen doctor is available on the selected date
                 const selectedDay = new Date(date + "T00:00:00").getDay();
                 const schedule = doctorSchedules[doctor];
 
@@ -125,14 +156,31 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            // Save valid booking to localStorage
+            let paymentSummary = paymentMethod;
+            if (paymentMethod === "M-Pesa") {
+                paymentSummary = `M-Pesa (${mpesaPhone})`;
+            } else if (paymentMethod === "SHA") {
+                paymentSummary = `SHA / Insurance (No: ${insuranceNumber})`;
+            }
+
+            // Save to localStorage
             const bookings = JSON.parse(localStorage.getItem("afyacareBookings") || "[]");
-            bookings.push({ name, email, phone, service, doctor, date });
+            bookings.push({
+                name,
+                email,
+                phone,
+                service,
+                doctor,
+                date,
+                paymentMethod,
+                mpesaPhone: paymentMethod === "M-Pesa" ? mpesaPhone : "",
+                insuranceNumber: paymentMethod === "SHA" ? insuranceNumber : ""
+            });
             localStorage.setItem("afyacareBookings", JSON.stringify(bookings));
 
-            // Show combined confirmation message
+            // Show confirmation
             confirmationBox.textContent =
-                `Thank you, ${name}! Your appointment request for ${service} with ${doctor} on ${date} has been received. We will contact you at ${phone} or ${email}.`;
+                `Thank you, ${name}! Your appointment request for ${service} with ${doctor} on ${date} (Payment: ${paymentSummary}) has been received. We will contact you at ${phone} or ${email}.`;
 
             confirmationBox.style.display = "block";
             confirmationBox.style.marginTop = "15px";
@@ -143,30 +191,30 @@ document.addEventListener("DOMContentLoaded", function () {
             confirmationBox.style.borderRadius = "8px";
 
             appointmentForm.reset();
+            if (mpesaDetails) mpesaDetails.hidden = true;
+            if (shaDetails) shaDetails.hidden = true;
         });
     }
 
-    // FAQ ACCORDION (SHOW / HIDE ANSWERS)
+    // 4. FAQ ACCORDION
     const faqQuestions = document.querySelectorAll(".faq-question");
     faqQuestions.forEach(function (button) {
         button.addEventListener("click", function () {
             const faqItem = this.parentElement;
             const icon = this.querySelector("span");
             const isOpen = faqItem.classList.toggle("open");
-
             if (icon) {
                 icon.textContent = isOpen ? "−" : "+";
             }
         });
     });
 
-    // FILTER DOCTORS BY DEPARTMENT
+    // 5. FILTER DOCTORS BY DEPARTMENT
     const departmentFilter = document.getElementById("departmentFilter");
     if (departmentFilter) {
         departmentFilter.addEventListener("change", function () {
             const selectedDept = this.value;
             const rows = document.querySelectorAll("#doctorsTableBody tr");
-
             rows.forEach(function (row) {
                 const rowDept = row.getAttribute("data-department");
                 row.style.display = (selectedDept === "all" || rowDept === selectedDept) ? "" : "none";
@@ -174,7 +222,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // CHATBOT ELEMENTS
+    // 6. CHATBOT
     const chatButton = document.getElementById("chatButton");
     const closeChat = document.getElementById("closeChat");
     const chatWindow = document.getElementById("chatWindow");
@@ -182,32 +230,25 @@ document.addEventListener("DOMContentLoaded", function () {
     const userInput = document.getElementById("userMessage");
     const chatMessages = document.getElementById("chatMessages");
 
-    // OPEN CHAT
     if (chatButton) {
         chatButton.addEventListener("click", function () {
             chatWindow.style.display = "block";
         });
     }
 
-    // CLOSE CHAT
     if (closeChat) {
         closeChat.addEventListener("click", function () {
             chatWindow.style.display = "none";
         });
     }
 
-    // SEND CHAT MESSAGE
     function sendChatMessage() {
         const userText = userInput.value.trim();
-
-        if (userText === "") {
-            return;
-        }
+        if (userText === "") return;
 
         const userMessage = document.createElement("p");
         userMessage.className = "user-message";
         userMessage.textContent = userText;
-
         chatMessages.appendChild(userMessage);
 
         const message = userText.toLowerCase();
@@ -232,7 +273,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const botMessage = document.createElement("p");
         botMessage.className = "bot-message";
         botMessage.textContent = reply;
-
         chatMessages.appendChild(botMessage);
 
         userInput.value = "";
@@ -243,7 +283,6 @@ document.addEventListener("DOMContentLoaded", function () {
         sendButton.addEventListener("click", sendChatMessage);
     }
 
-    // SEND MESSAGE USING ENTER
     if (userInput) {
         userInput.addEventListener("keydown", function (event) {
             if (event.key === "Enter") {
@@ -252,7 +291,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // CLOSE CHAT USING ESCAPE
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && chatWindow) {
             chatWindow.style.display = "none";
