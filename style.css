@@ -435,3 +435,200 @@ tr:hover td {
         width: 95%;
     }
 }
+/* ==============================
+   MODERN STICKY NAVBAR & DROPDOWN
+================================ */
+
+.main-navbar {
+    background-color: #ffffff;
+    color: #102a2e;
+    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1200;
+    border-bottom: 1px solid #e2ecec;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    text-align: left;
+}
+
+.navbar-row {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0d9488, #087f8c);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    box-shadow: 0 4px 10px rgba(8, 127, 140, 0.28);
+}
+
+.brand-title {
+    display: block;
+    font-size: 20px;
+    color: #0f292e;
+    line-height: 1.1;
+}
+
+.brand-subtitle {
+    display: block;
+    font-size: 12px;
+    color: #0d9488;
+    font-weight: 600;
+}
+
+.navbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-square-btn {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background-color: #eef5f5;
+    color: #0f292e;
+    border: 1px solid #dce8e8;
+    margin-top: 0;
+    padding: 0;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.nav-square-btn:hover {
+    background-color: #dcf0f0;
+    transform: translateY(-1px);
+}
+
+.mini-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #0d9488;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 1px 6px;
+    border-radius: 10px;
+}
+
+/* DROPDOWN NAVIGATION PANEL */
+.dropdown-nav-panel {
+    max-width: 1100px;
+    margin: 14px auto 4px;
+    padding-top: 10px;
+    border-top: 1px solid #e6efef;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dropdown-nav-panel.hidden {
+    display: none;
+}
+
+.drop-nav-link {
+    display: block;
+    padding: 12px 10px;
+    margin: 0;
+    text-decoration: none;
+    color: #1e3a3f;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.drop-nav-link:hover {
+    background-color: #eef7f7;
+    color: #087f8c;
+}
+
+.drop-nav-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.drop-btn-secondary,
+.drop-btn-primary {
+    text-align: center;
+    padding: 12px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 0;
+}
+
+.drop-btn-secondary {
+    background-color: #eef5f5;
+    color: #0f292e;
+}
+
+.drop-btn-primary {
+    background-color: #0d9488;
+    color: white;
+}
+
+.drop-btn-primary:hover {
+    background-color: #087f8c;
+}
+
+/* DARK MODE FOR NAVBAR */
+body.dark-mode .main-navbar {
+    background-color: #0f1c24;
+    color: #f0f6f8;
+    border-bottom-color: #1e3340;
+}
+
+body.dark-mode .brand-title {
+    color: #ffffff;
+}
+
+body.dark-mode .nav-square-btn {
+    background-color: #1a2d38;
+    color: #f0f6f8;
+    border-color: #26404f;
+}
+
+body.dark-mode .dropdown-nav-panel {
+    border-top-color: #1e3340;
+}
+
+body.dark-mode .drop-nav-link {
+    color: #e6eef2;
+}
+
+body.dark-mode .drop-nav-link:hover {
+    background-color: #1a2d38;
+    color: #64dfdf;
+}
+
+body.dark-mode .drop-btn-secondary {
+    background-color: #1a2d38;
+    color: #e6eef2;
+}
