@@ -81,6 +81,20 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // FILTER DOCTORS BY DEPARTMENT
+    const departmentFilter = document.getElementById("departmentFilter");
+    if (departmentFilter) {
+        departmentFilter.addEventListener("change", function () {
+            const selectedDept = this.value;
+            const rows = document.querySelectorAll("#doctorsTableBody tr");
+
+            rows.forEach(function (row) {
+                const rowDept = row.getAttribute("data-department");
+                row.style.display = (selectedDept === "all" || rowDept === selectedDept) ? "" : "none";
+            });
+        });
+    }
+
     // CHATBOT ELEMENTS
     const chatButton = document.getElementById("chatButton");
     const closeChat = document.getElementById("closeChat");

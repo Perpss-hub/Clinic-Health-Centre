@@ -338,6 +338,62 @@ footer {
 }
 
 /* ==============================
+   DOCTORS SCHEDULE TABLE
+================================ */
+
+.filter-bar {
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-bar label {
+    color: #055c63;
+}
+
+.filter-bar select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.filter-bar select:focus {
+    outline: 2px solid #087f8c;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #055c63;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f4f9f9;
+}
+
+tr:hover td {
+    background-color: #e8f7f7;
+}
+
+/* ==============================
    MOBILE RESPONSIVE DESIGN
 ================================ */
 
