@@ -1,7 +1,76 @@
 // WAIT FOR THE PAGE TO LOAD
 document.addEventListener("DOMContentLoaded", function () {
 
-    // APPOINTMENT FORM (VALIDATE PHONE & EMAIL)
+    // DOCTOR AVAILABILITY SCHEDULE (0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat)
+    const doctorSchedules = {
+        "Dr. Samuel Mwangi": {
+            service: "General Consultation",
+            days: [1, 3, 5],
+            daysText: "Monday, Wednesday, and Friday"
+        },
+        "Mr. Peter Njoroge": {
+            service: "Laboratory Services",
+            days: [1, 2, 3, 4, 5, 6],
+            daysText: "Monday to Saturday"
+        },
+        "Dr. Grace Wanjiku": {
+            service: "Maternal Healthcare",
+            days: [2, 4, 6],
+            daysText: "Tuesday, Thursday, and Saturday"
+        },
+        "Dr. Faith Kamau": {
+            service: "Child Healthcare",
+            days: [1, 2, 3, 4, 5, 6],
+            daysText: "Monday to Saturday"
+        },
+        "Nurse Esther Muthoni": {
+            service: "Family Planning",
+            days: [1, 3, 5],
+            daysText: "Monday, Wednesday, and Friday"
+        },
+        "Dr. David Kiprop": {
+            service: "Pharmacy Services",
+            days: [1, 2, 3, 4, 5, 6],
+            daysText: "Monday to Saturday"
+        },
+        "Dr. Mercy Nyambura": {
+            service: "Health Screening",
+            days: [2, 4, 5],
+            daysText: "Tuesday, Thursday, and Friday"
+        },
+        "Mr. Kevin Mutua": {
+            service: "Ambulance Services",
+            days: [0, 1, 2, 3, 4, 5, 6],
+            daysText: "Monday to Sunday (24/7)"
+        },
+        "Dr. Brian Ochieng": {
+            service: "Emergency Services",
+            days: [1, 2, 3, 4, 5, 6],
+            daysText: "Monday to Saturday"
+        }
+    };
+
+    // AUTO-SELECT MATCHING DOCTOR WHEN SERVICE CHANGES
+    const serviceSelect = document.getElementById("service");
+    const doctorSelect = document.getElementById("doctor");
+
+    if (serviceSelect && doctorSelect) {
+        serviceSelect.addEventListener("change", function () {
+            const chosenService = this.value;
+            if (chosenService === "Immunization") {
+                doctorSelect.value = "Dr. Faith Kamau";
+                return;
+            }
+            for (const [docName, info] of Object.entries(doctorSchedules)) {
+                if (info.service === chosenService) {
+                    doctorSelect.value = docName;
+                    break;
+                }
+            }
+        });
+    }
+
+    // APPOINTMENT FORM (VALIDATE PHONE, EMAIL & DOCTOR DATE AVAILABILITY)
     const appointmentForm = document.getElementById("appointmentForm");
 
     if (appointmentForm) {
@@ -11,16 +80,15 @@ document.addEventListener("DOMContentLoaded", function () {
             const name = document.getElementById("name").value.trim();
             const email = document.getElementById("email").value.trim();
             const phone = document.getElementById("phone").value.trim().replace(/\s+/g, "");
-            const service = document.getElementById("service").value;
+            const service = serviceSelect.value;
+            const doctor = doctorSelect.value;
             const date = document.getElementById("date").value;
             const confirmationBox = document.getElementById("bookingConfirmation");
 
-            // Validation patterns
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-            const phonePattern = /^(?:\+254|254|0)(?:7|1)\d{8}$/; // Valid Kenyan mobile number (e.g. 0731098210 or +254731098210)
+            const phonePattern = /^(?:\+254|254|0)(?:7|1)\d{8}$/;
             const today = new Date().toISOString().split("T")[0];
 
-            // Check each rule and show a specific error message
             let errorMessage = "";
 
             if (name.length < 3) {
@@ -31,8 +99,18 @@ document.addEventListener("DOMContentLoaded", function () {
                 errorMessage = "Please enter a valid phone number (e.g. 0731098210 or +254731098210).";
             } else if (!service) {
                 errorMessage = "Please select a healthcare service.";
+            } else if (!doctor) {
+                errorMessage = "Please select a doctor or specialist.";
             } else if (!date || date < today) {
                 errorMessage = "Please choose today or a future appointment date.";
+            } else {
+                // Check if the chosen doctor is available on the selected date
+                const selectedDay = new Date(date + "T00:00:00").getDay();
+                const schedule = doctorSchedules[doctor];
+
+                if (schedule && !schedule.days.includes(selectedDay)) {
+                    errorMessage = `Sorry, ${doctor} is not available on this date. Please choose another date (${doctor} is available on ${schedule.daysText}).`;
+                }
             }
 
             if (errorMessage) {
@@ -49,12 +127,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // Save valid booking to localStorage
             const bookings = JSON.parse(localStorage.getItem("afyacareBookings") || "[]");
-            bookings.push({ name, email, phone, service, date });
+            bookings.push({ name, email, phone, service, doctor, date });
             localStorage.setItem("afyacareBookings", JSON.stringify(bookings));
 
-            // Show success confirmation
+            // Show combined confirmation message
             confirmationBox.textContent =
-                `Thank you, ${name}! Your appointment request for ${service} on ${date} has been received. We will contact you at ${phone} or ${email}.`;
+                `Thank you, ${name}! Your appointment request for ${service} with ${doctor} on ${date} has been received. We will contact you at ${phone} or ${email}.`;
 
             confirmationBox.style.display = "block";
             confirmationBox.style.marginTop = "15px";
@@ -67,6 +145,7 @@ document.addEventListener("DOMContentLoaded", function () {
             appointmentForm.reset();
         });
     }
+
     // FAQ ACCORDION (SHOW / HIDE ANSWERS)
     const faqQuestions = document.querySelectorAll(".faq-question");
     faqQuestions.forEach(function (button) {

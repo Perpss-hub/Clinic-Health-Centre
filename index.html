@@ -329,7 +329,7 @@
         <h2>Book an Appointment</h2>
         <p>Fill in the form below to request an appointment.</p>
 
-        <form id="appointmentForm">
+        <form id="appointmentForm" novalidate>
             <label for="name">Full Name:</label>
             <input type="text" id="name" required>
 
@@ -352,6 +352,20 @@
                 <option>Health Screening</option>
                 <option>Ambulance Services</option>
                 <option>Emergency Services</option>
+            </select>
+
+            <label for="doctor">Select a Doctor / Specialist:</label>
+            <select id="doctor" required>
+                <option value="">Choose a doctor</option>
+                <option value="Dr. Samuel Mwangi">Dr. Samuel Mwangi (General Consultation — Mon, Wed, Fri)</option>
+                <option value="Mr. Peter Njoroge">Mr. Peter Njoroge (Laboratory Services — Mon - Sat)</option>
+                <option value="Dr. Grace Wanjiku">Dr. Grace Wanjiku (Maternal Healthcare — Tue, Thu, Sat)</option>
+                <option value="Dr. Faith Kamau">Dr. Faith Kamau (Child Healthcare &amp; Immunization — Mon - Sat)</option>
+                <option value="Nurse Esther Muthoni">Nurse Esther Muthoni (Family Planning — Mon, Wed, Fri)</option>
+                <option value="Dr. David Kiprop">Dr. David Kiprop (Pharmacy Services — Mon - Sat)</option>
+                <option value="Dr. Mercy Nyambura">Dr. Mercy Nyambura (Health Screening — Tue, Thu, Fri)</option>
+                <option value="Mr. Kevin Mutua">Mr. Kevin Mutua (Ambulance Services — Mon - Sun)</option>
+                <option value="Dr. Brian Ochieng">Dr. Brian Ochieng (Emergency Services — Mon - Sat)</option>
             </select>
 
             <label for="date">Preferred Appointment Date:</label>
