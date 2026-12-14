@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // WAIT FOR THE PAGE TO LOAD
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -10,12 +9,35 @@ document.addEventListener("DOMContentLoaded", function () {
             event.preventDefault();
 
             const name = document.getElementById("name").value.trim();
-            const phone = document.getElementById("phone").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim().replace(/\s+/g, "");
             const service = document.getElementById("service").value;
             const date = document.getElementById("date").value;
 
-            const confirmationBox =
-                document.getElementById("bookingConfirmation");
+            const confirmationBox = document.getElementById("bookingConfirmation");
+
+            // Validate name, email, phone (9-15 digits), and date
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+            const phonePattern = /^\+?\d{9,15}$/;
+            const today = new Date().toISOString().split("T")[0];
+
+            if (name.length < 3 || !emailPattern.test(email) || !phonePattern.test(phone) || !service || date < today) {
+                confirmationBox.textContent =
+                    "Please enter a valid name (3+ letters), email address, 9–15 digit phone number, service, and today or a future date.";
+                confirmationBox.style.display = "block";
+                confirmationBox.style.marginTop = "15px";
+                confirmationBox.style.padding = "15px";
+                confirmationBox.style.backgroundColor = "#fdecea";
+                confirmationBox.style.color = "#b71c1c";
+                confirmationBox.style.borderLeft = "4px solid #b71c1c";
+                confirmationBox.style.borderRadius = "8px";
+                return;
+            }
+
+            // Save booking to localStorage
+            const bookings = JSON.parse(localStorage.getItem("afyacareBookings") || "[]");
+            bookings.push({ name, email, phone, service, date });
+            localStorage.setItem("afyacareBookings", JSON.stringify(bookings));
 
             confirmationBox.textContent =
                 `Thank you, ${name}! Your appointment request for ${service} on ${date} has been received. We will contact you at ${phone}.`;
@@ -31,6 +53,20 @@ document.addEventListener("DOMContentLoaded", function () {
             appointmentForm.reset();
         });
     }
+
+    // FAQ ACCORDION (SHOW / HIDE ANSWERS)
+    const faqQuestions = document.querySelectorAll(".faq-question");
+    faqQuestions.forEach(function (button) {
+        button.addEventListener("click", function () {
+            const faqItem = this.parentElement;
+            const icon = this.querySelector("span");
+            const isOpen = faqItem.classList.toggle("open");
+
+            if (icon) {
+                icon.textContent = isOpen ? "−" : "+";
+            }
+        });
+    });
 
     // CHATBOT ELEMENTS
     const chatButton = document.getElementById("chatButton");
@@ -71,81 +107,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const message = userText.toLowerCase();
         let reply = "Sorry, I don't understand. Please contact our clinic for more information.";
 
-=======
-
-// WAIT FOR THE PAGE TO LOAD
-document.addEventListener("DOMContentLoaded", function () {
-
-    // APPOINTMENT FORM
-    const appointmentForm = document.getElementById("appointmentForm");
-
-    if (appointmentForm) {
-        appointmentForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-
-            const name = document.getElementById("name").value.trim();
-            const phone = document.getElementById("phone").value.trim();
-            const service = document.getElementById("service").value;
-            const date = document.getElementById("date").value;
-
-            const confirmationBox =
-                document.getElementById("bookingConfirmation");
-
-            confirmationBox.textContent =
-                `Thank you, ${name}! Your appointment request for ${service} on ${date} has been received. We will contact you at ${phone}.`;
-
-            confirmationBox.style.display = "block";
-            confirmationBox.style.marginTop = "15px";
-            confirmationBox.style.padding = "15px";
-            confirmationBox.style.backgroundColor = "#e8f7f7";
-            confirmationBox.style.color = "#055c63";
-            confirmationBox.style.borderLeft = "4px solid #087f8c";
-            confirmationBox.style.borderRadius = "8px";
-
-            appointmentForm.reset();
-        });
-    }
-
-    // CHATBOT ELEMENTS
-    const chatButton = document.getElementById("chatButton");
-    const closeChat = document.getElementById("closeChat");
-    const chatWindow = document.getElementById("chatWindow");
-    const sendButton = document.getElementById("sendMessage");
-    const userInput = document.getElementById("userMessage");
-    const chatMessages = document.getElementById("chatMessages");
-
-    // OPEN CHAT
-    if (chatButton) {
-        chatButton.addEventListener("click", function () {
-            chatWindow.style.display = "block";
-        });
-    }
-
-    // CLOSE CHAT
-    if (closeChat) {
-        closeChat.addEventListener("click", function () {
-            chatWindow.style.display = "none";
-        });
-    }
-
-    // SEND CHAT MESSAGE
-    function sendChatMessage() {
-        const userText = userInput.value.trim();
-
-        if (userText === "") {
-            return;
-        }
-
-        const userMessage = document.createElement("p");
-        userMessage.className = "user-message";
-        userMessage.textContent = userText;
-
-        chatMessages.appendChild(userMessage);
-
-        const message = userText.toLowerCase();
-        let reply = "Sorry, I don't understand. Please contact our clinic for more information.";
-
->>>>>>> dbece70eeb35dbc400f6e4a16dbeae903649f4f1
         if (message.includes("hello") || message.includes("hi")) {
             reply = "Hello! Welcome to Afyacare Clinic. How can we help you?";
         } else if (message.includes("service")) {
@@ -193,8 +154,4 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     console.log("Afyacare Clinic website JavaScript is working!");
-<<<<<<< HEAD
 });
-=======
-});
->>>>>>> dbece70eeb35dbc400f6e4a16dbeae903649f4f1

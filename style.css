@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-=======
-
->>>>>>> dbece70eeb35dbc400f6e4a16dbeae903649f4f1
 /* ==============================
    GENERAL STYLING
 ================================ */
@@ -310,6 +306,38 @@ footer {
 }
 
 /* ==============================
+   FREQUENTLY ASKED QUESTIONS
+================================ */
+
+.faq-item {
+    margin-bottom: 12px;
+}
+
+.faq-question {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.faq-answer {
+    display: none;
+    background-color: #e8f7f7;
+    color: #333;
+    padding: 15px 18px;
+    border-left: 4px solid #087f8c;
+    border-radius: 0 0 6px 6px;
+}
+
+.faq-item.open .faq-answer {
+    display: block;
+}
+
+/* ==============================
    MOBILE RESPONSIVE DESIGN
 ================================ */
 
@@ -350,9 +378,4 @@ footer {
     #appointment {
         width: 95%;
     }
-<<<<<<< HEAD
 }
-=======
-}
-
->>>>>>> dbece70eeb35dbc400f6e4a16dbeae903649f4f1
