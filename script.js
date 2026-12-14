@@ -1,7 +1,7 @@
 // WAIT FOR THE PAGE TO LOAD
 document.addEventListener("DOMContentLoaded", function () {
 
-    // APPOINTMENT FORM
+    // APPOINTMENT FORM (VALIDATE PHONE & EMAIL)
     const appointmentForm = document.getElementById("appointmentForm");
 
     if (appointmentForm) {
@@ -13,17 +13,30 @@ document.addEventListener("DOMContentLoaded", function () {
             const phone = document.getElementById("phone").value.trim().replace(/\s+/g, "");
             const service = document.getElementById("service").value;
             const date = document.getElementById("date").value;
-
             const confirmationBox = document.getElementById("bookingConfirmation");
 
-            // Validate name, email, phone (9-15 digits), and date
+            // Validation patterns
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-            const phonePattern = /^\+?\d{9,15}$/;
+            const phonePattern = /^(?:\+254|254|0)(?:7|1)\d{8}$/; // Valid Kenyan mobile number (e.g. 0731098210 or +254731098210)
             const today = new Date().toISOString().split("T")[0];
 
-            if (name.length < 3 || !emailPattern.test(email) || !phonePattern.test(phone) || !service || date < today) {
-                confirmationBox.textContent =
-                    "Please enter a valid name (3+ letters), email address, 9–15 digit phone number, service, and today or a future date.";
+            // Check each rule and show a specific error message
+            let errorMessage = "";
+
+            if (name.length < 3) {
+                errorMessage = "Please enter your full name (at least 3 characters).";
+            } else if (!emailPattern.test(email)) {
+                errorMessage = "Please enter a valid email address (e.g. name@example.com).";
+            } else if (!phonePattern.test(phone)) {
+                errorMessage = "Please enter a valid phone number (e.g. 0731098210 or +254731098210).";
+            } else if (!service) {
+                errorMessage = "Please select a healthcare service.";
+            } else if (!date || date < today) {
+                errorMessage = "Please choose today or a future appointment date.";
+            }
+
+            if (errorMessage) {
+                confirmationBox.textContent = errorMessage;
                 confirmationBox.style.display = "block";
                 confirmationBox.style.marginTop = "15px";
                 confirmationBox.style.padding = "15px";
@@ -34,13 +47,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            // Save booking to localStorage
+            // Save valid booking to localStorage
             const bookings = JSON.parse(localStorage.getItem("afyacareBookings") || "[]");
             bookings.push({ name, email, phone, service, date });
             localStorage.setItem("afyacareBookings", JSON.stringify(bookings));
 
+            // Show success confirmation
             confirmationBox.textContent =
-                `Thank you, ${name}! Your appointment request for ${service} on ${date} has been received. We will contact you at ${phone}.`;
+                `Thank you, ${name}! Your appointment request for ${service} on ${date} has been received. We will contact you at ${phone} or ${email}.`;
 
             confirmationBox.style.display = "block";
             confirmationBox.style.marginTop = "15px";
@@ -53,7 +67,6 @@ document.addEventListener("DOMContentLoaded", function () {
             appointmentForm.reset();
         });
     }
-
     // FAQ ACCORDION (SHOW / HIDE ANSWERS)
     const faqQuestions = document.querySelectorAll(".faq-question");
     faqQuestions.forEach(function (button) {
